@@ -171,7 +171,7 @@ Sent after a file has finished processing and the output written to file.
 Arguments:
 - `path`: The file being processed.
 - `outputPath`: Where the output of the metaprogram was written.
-- `info`: Info about the processed file. (See 'ProcessInfo' in preprocess.lua)
+- `info`: [processedFileInfo](API#processedFileInfo).
 
 ### fileerror
 Sent if an error happens while processing a file (right before the program quits).
