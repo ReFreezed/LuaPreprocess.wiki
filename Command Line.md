@@ -1,0 +1,194 @@
+- [Command Line Usage](#command-line-usage)
+- [Message Handlers](#message-handlers)
+- [Messages](#messages)
+- [Other Info](#other-info)
+
+
+
+## Command Line Usage
+
+**Windows:**
+```batch
+Preprocess.cmd [options] filepath1 [filepath2 ...]
+```
+
+**Any system:**
+```batch
+lua preprocess-cl.lua [options] filepath1 [filepath2 ...]
+```
+
+**Exit codes:**
+- 0: The script executed successfully.
+- 1: An error happened.
+
+
+
+## Options
+
+### --data
+`--data="Any data."`
+
+A string with any data.
+If the option is present then the value will be available through the global 'dataFromCommandLine'
+in the processed files (and the message handler, if you have one).
+
+### --handler
+`--handler=pathToMessageHandler`
+
+Path to a Lua file that's expected to return a function or a table of functions.
+See [Message Handlers](#message-handlers) and [Messages](#messages) for more info.
+
+### --linenumbers
+`--linenumbers`
+
+Add comments with line numbers to the output.
+
+### --meta
+`--meta`
+
+Output the metaprogram to a temporary file (`*.meta.lua`).
+This is useful if an error happens in the metaprogram.
+The file is removed if there's no error and `--debug` isn't enabled.
+
+### --outputextension
+`--outputextension=fileExtension`
+
+Specify what file extension generated files should have.
+The default extension is `"lua"`.
+If any input files end with `.lua` then you must specify another file extension.
+
+> It's suggested that you use `.lua2p` (as in "Lua To Process") as extension for unprocessed files.
+
+### --saveinfo
+`--saveinfo=pathToSaveProcessingInfoTo`
+
+Processing information includes what files had any preprocessor code in them, and things like that.
+The format of the file is a Lua module that returns [processingInfo](#processinginfo).
+
+### --silent
+`--silent`
+
+Only print errors to the console.
+
+### --debug
+`--debug`
+
+Enable some preprocessing debug features.
+Useful if you want to inspect the generated metaprogram (`*.meta.lua`).
+(This also enables the `--meta` option.)
+
+### --
+`--`
+
+Stop options from being parsed further.
+Needed if you have paths starting with "-".
+
+
+
+## Message Handlers
+There are two ways to handle messages - either by returning a function or a table from the module.
+If it returns a function then it will be called with various [messages](#messages) as it's first argument.
+If it's a table, the keys should be the [message names](#messages)
+and the values should be functions to handle the respective message.
+
+The file shares the same environment as the processed files,
+making it a good place to put things all files use/share.
+
+### Using Multiple Specific Message Handlers
+```lua
+-- messageHandler.lua
+return {
+	beforemeta = function(path)
+		print("... Now processing "..path)
+	end,
+
+	aftermeta = function(path, luaString)
+		-- Remove comments (quick and dirty).
+		luaString = luaString
+			:gsub("%-%-%[%[.-%]%]", "") -- Multi-line.
+			:gsub("%-%-[^\n]*",     "") -- Single line.
+
+		return luaString
+	end,
+
+	filedone = function(path, outputPath)
+		print("... Done with "..path.." (writing to "..outputPath..")")
+	end,
+}
+```
+
+### Using a Single Catch-All Message Handler
+```lua
+-- messageHandler.lua
+return function(message, ...)
+	if message == "beforemeta" then
+		local path = ...
+		print("... Now processing "..path)
+
+	elseif message == "aftermeta" then
+		local path, luaString = ...
+
+		-- Remove comments (quick and dirty).
+		luaString = luaString
+			:gsub("%-%-%[%[.-%]%]", "") -- Multi-line.
+			:gsub("%-%-[^\n]*",     "") -- Single line.
+
+		return luaString
+
+	elseif message == "filedone" then
+		local path, outputPath = ...
+		print("... Done with "..path.." (writing to "..outputPath..")")
+	end
+end
+```
+
+
+
+## Messages
+
+### init
+Sent before any other message.
+
+Arguments:
+- `paths`: Array of file paths to process. Paths can be added or removed freely.
+
+### beforemeta
+Sent before a file's metaprogram runs.
+
+Arguments:
+- `path`: The file being processed.
+
+### aftermeta
+Sent after a file's metaprogram has produced output (before the output is written to a file).
+
+Arguments:
+- `path`: The file being processed.
+- `luaString`: The produced Lua code. You can modify this and return the modified string.
+
+### filedone
+Sent after a file has finished processing and the output written to file.
+
+Arguments:
+- `path`: The file being processed.
+- `outputPath`: Where the output of the metaprogram was written.
+- `info`: Info about the processed file. (See 'ProcessInfo' in preprocess.lua)
+
+### fileerror
+Sent if an error happens while processing a file (right before the program quits).
+
+Arguments:
+- `path`: The file being processed.
+- `error`: The error message.
+
+
+
+## Other Info
+
+### processingInfo
+Table saved by the `--saveinfo` option.
+Contains these fields:
+
+- `date`: Datetime string of when the preprocessing began, e.g. `"2019-05-21 15:28:34"`.
+- `files`: Array of [processedFileInfo](API#processedFileInfo).
+
+

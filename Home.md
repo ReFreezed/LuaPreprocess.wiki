@@ -1,11 +1,11 @@
 # LuaPreprocess Wiki
 See the sidebar for all pages.
 
-- [How to metaprogram](#how-to-metaprogram)
-- [Two ways of generating code](#two-ways-of-generating-code)
-- [Potential gotchas](#potential-gotchas)
+- [How to Metaprogram](#how-to-metaprogram)
+- [Two Ways of Generating Code](#two-ways-of-generating-code)
+- [Potential Gotchas](#potential-gotchas)
 
-## How to metaprogram
+## How to Metaprogram
 The exclamation mark (!) is used to indicate what code is part of the metaprogram. There are 4 ways to write metaprogram code:
 
 - `!...` - One exclamation mark.
@@ -108,10 +108,10 @@ _G.tau = 6.28318530717958647693
 ```
 
 
-## Two ways of generating code
+## Two Ways of Generating Code
 These examples show two ways of doing the same thing using inline code and a code block.
 
-### Populate a table
+### Populate a Table
 ```lua
 -- Using inline code.
 local oddNumbers = {
@@ -139,7 +139,7 @@ local oddNumbers = {
 }
 ```
 
-### Generate a pattern
+### Generate a Pattern
 ```lua
 -- Using inline code.
 !local alpha        = "[%a_]"
@@ -159,7 +159,7 @@ local identifierPattern = "^[%a_][%w_]*$"
 ```
 
 
-## Potential gotchas
+## Potential Gotchas
 Beware in code blocks that only call a single function:
 
 ```lua

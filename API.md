@@ -47,7 +47,7 @@ local luaString = pp.toLua("foo")
 
 
 
-## Global functions in metaprograms
+## Global Functions in Metaprograms
 
 
 ### concatTokens()
@@ -167,7 +167,7 @@ whitespaceToken   = { type="whitespace",  representation=string, value=string }
 preprocessorToken = { type="pp_entry",    representation=string, value=string, double=isDouble }
 ```
 
-#### Number formats
+#### Number Formats
 - `"integer"`      (e.g. 42)
 - `"float"`        (e.g. 3.14)
 - `"scientific"`   (e.g. 0.7e+12)
@@ -303,7 +303,7 @@ and alias for [table.unpack()](https://www.lua.org/manual/5.2/manual.html#pdf-ta
 
 
 
-## Exported stuff from the library
+## Exported Stuff from the Library
 All global functions that are available to metaprograms are also here
 (like [getFileContents()](#getfilecontents) etc.).
 
@@ -329,11 +329,11 @@ pp.metaEnvironment.theValue = "Hello"
 
 
 ### processFile()
-`processingInfo, error = pp.processFile( params )`
+`processedFileInfo, error = pp.processFile( params )`
 
 Process a Lua file.
 
-- `processingInfo`: Table with various information (see [processingInfo](#processinginfo)), or nil if an error happened.
+- `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)), or nil if an error happened.
 - `error`: Error message, or nil if no error happened.
 - `params`: Table with the following fields:
 
@@ -354,11 +354,11 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 
 
 ### processString()
-`luaString, processingInfo = pp.processString( params )`
+`luaString, processedFileInfo = pp.processString( params )`
 
 Process Lua code.
 
-- `processingInfo`: Table with various information (see [processingInfo](#processinginfo)), or a message if an error happened.
+- `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)), or a message if an error happened.
 - `params`: Table with the following fields:
 
 ```lua
@@ -376,12 +376,13 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 
 
 
-## Other info
+## Other Info
 
 
-### processingInfo
-A table with these fields:
+### processedFileInfo
+Table returned from [processFile()](#processfile) and [processString()](#processstring).
 
+- `path`: Path to the processed file. This is empty if `processString()` was used.
 - `processedByteCount`: The length of the processed data in bytes.
 - `lineCount`: Total line count.
 - `linesOfCode`: Amount of lines with code.
