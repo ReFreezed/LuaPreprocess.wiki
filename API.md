@@ -381,8 +381,9 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 
 ### processedFileInfo
 Table returned from [processFile()](#processfile) and [processString()](#processstring).
+Contains these fields:
 
-- `path`: Path to the processed file. This is empty if `processString()` was used.
+- `path`: Path to the processed file. This is empty if [processString()](#processstring) was used.
 - `processedByteCount`: The length of the processed data in bytes.
 - `lineCount`: Total line count.
 - `linesOfCode`: Amount of lines with code.

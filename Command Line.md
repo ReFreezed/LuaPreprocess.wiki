@@ -185,7 +185,7 @@ Arguments:
 ## Other Info
 
 ### processingInfo
-Table saved by the `--saveinfo` option.
+Table saved by the [--saveinfo](#--saveinfo) option.
 Contains these fields:
 
 - `date`: Datetime string of when the preprocessing began, e.g. `"2019-05-21 15:28:34"`.
