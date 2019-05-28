@@ -1,4 +1,5 @@
-# LuaPreprocess
+# LuaPreprocess Wiki
+See the sidebar for all pages.
 
 - [How to metaprogram](#how-to-metaprogram)
 - [Two ways of generating code](#two-ways-of-generating-code)
@@ -16,7 +17,6 @@ The exclamation mark (!) is used to indicate what code is part of the metaprogra
 ### *!...*
 The line will simply run during preprocessing.
 The line can span multiple physical lines if it contains brackets.
-Examples:
 
 ```lua
 -- Simple preprocessor lines.
@@ -48,7 +48,6 @@ local foo = 10
 ### *!!...*
 The line will appear in both the metaprogram and the final program.
 The line must be an assignment.
-Examples:
 
 ```lua
 -- The expression will be evaluated in the metaprogram and the
@@ -65,7 +64,6 @@ local aAndTau = "aaaaaaaaaaaaaaaaaaaa6.283185"
 ### *!( ... )*
 If the parenthesis contains an expression the result of the expression will be outputted as a literal value,
 otherwise the code will just run as-is.
-Examples:
 
 ```lua
 -- Output values.
@@ -93,7 +91,6 @@ dog = "Woof Woof Woof "
 ### *!!( ... )*
 The expression in the parenthesis will be outputted as Lua code.
 The expression must result in a string.
-Examples:
 
 ```lua
 local font = !!( isDeveloper and "loadDevFont()" or "loadUserFont()" )
