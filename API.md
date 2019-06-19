@@ -384,6 +384,7 @@ Table returned from [processFile()](#processfile) and [processString()](#process
 Contains these fields:
 
 - `path`: Path to the processed file. This is empty if [processString()](#processstring) was used.
+- `outputPath`: Path to the outputted file. This is empty if [processString()](#processstring) was used.
 - `processedByteCount`: The length of the processed data in bytes.
 - `lineCount`: Total line count.
 - `linesOfCode`: Amount of lines with code.

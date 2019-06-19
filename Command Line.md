@@ -6,15 +6,20 @@
 
 
 ## Command Line Usage
+Values inside square brackets (`[]`) are optional.
 
 **Windows:**
 ```batch
-Preprocess.cmd [options] filepath1 [filepath2 ...]
+Preprocess.cmd [options] [--] filepath1 [filepath2 ...]
+OR
+Preprocess.cmd --outputpaths [options] [--] inputpath1 outputpath1 [inputpath2 outputpath2 ...]
 ```
 
 **Any system:**
 ```batch
-lua preprocess-cl.lua [options] filepath1 [filepath2 ...]
+lua preprocess-cl.lua [options] [--] filepath1 [filepath2 ...]
+OR
+lua preprocess-cl.lua --outputpaths [options] [--] inputpath1 outputpath1 [inputpath2 outputpath2 ...]
 ```
 
 **Exit codes:**
@@ -58,6 +63,11 @@ The default extension is `"lua"`.
 If any input files end with `.lua` then you must specify another file extension.
 
 > It's suggested that you use `.lua2p` (as in "Lua To Process") as extension for unprocessed files.
+
+### --outputpaths
+`--outputpaths`
+
+This flag makes every other specified path be the output path for the previous path.
 
 ### --saveinfo
 `--saveinfo=pathToSaveProcessingInfoTo`
