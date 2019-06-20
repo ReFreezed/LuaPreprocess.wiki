@@ -193,7 +193,7 @@ Sent after a file has finished processing and the output written to file.
 Arguments:
 - `path`: The file being processed.
 - `outputPath`: Where the output of the metaprogram was written.
-- `info`: [processedFileInfo](API#processedFileInfo).
+- `info`: [processedFileInfo](API#processedfileinfo).
 
 ### fileerror
 Sent if an error happens while processing a file (right before the program quits).
@@ -211,6 +211,6 @@ Table saved by the [--saveinfo](#--saveinfo) option.
 Contains these fields:
 
 - `date`: Datetime string of when the preprocessing began, e.g. `"2019-05-21 15:28:34"`.
-- `files`: Array of [processedFileInfo](API#processedFileInfo).
+- `files`: Array of [processedFileInfo](API#processedfileinfo).
 
 
