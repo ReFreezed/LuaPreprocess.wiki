@@ -1,4 +1,6 @@
 - [Command Line Usage](#command-line-usage)
+	- [Examples](#examples)
+- [Options](#options)
 - [Message Handlers](#message-handlers)
 - [Messages](#messages)
 - [Other Info](#other-info)
@@ -26,19 +28,26 @@ lua preprocess-cl.lua --outputpaths [options] [--] inputpath1 outputpath1 [input
 - 0: The script executed successfully.
 - 1: An error happened.
 
+### Examples
+```batch
+lua preprocess-cl.lua --saveinfo=misc/info.lua --silent src/main.lua2p src/network.lua2p
+lua preprocess-cl.lua --debug src/main.lua2p src/network.lua2p
+lua preprocess-cl.lua --outputpaths --linenumbers src/main.lua2p output/main.lua src/network.lua2p output/network.lua
+```
+
 
 
 ## Options
 
 ### --data
-`--data="Any data."`
+`--data="Any data."` or `-d="Any data."`
 
 A string with any data.
 If the option is present then the value will be available through the global 'dataFromCommandLine'
 in the processed files (and the message handler, if you have one).
 
 ### --handler
-`--handler=pathToMessageHandler`
+`--handler=pathToMessageHandler` or `-h=pathToMessageHandler`
 
 Path to a Lua file that's expected to return a function or a table of functions.
 See [Message Handlers](#message-handlers) and [Messages](#messages) for more info.
@@ -65,12 +74,15 @@ If any input files end with `.lua` then you must specify another file extension.
 > It's suggested that you use `.lua2p` (as in "Lua To Process") as extension for unprocessed files.
 
 ### --outputpaths
-`--outputpaths`
+`--outputpaths` or `-o`
 
-This flag makes every other specified path be the output path for the previous path.
+This flag makes every other specified path be the output path for the previous path. Example:
+```batch
+lua preprocess-cl.lua --outputpaths src/main.lua2p output/main.lua src/network.lua2p output/network.lua
+```
 
 ### --saveinfo
-`--saveinfo=pathToSaveProcessingInfoTo`
+`--saveinfo=pathToSaveProcessingInfoTo` or `-i=pathToSaveProcessingInfoTo`
 
 Processing information includes what files had any preprocessor code in them, and things like that.
 The format of the file is a Lua module that returns [processingInfo](#processinginfo).
