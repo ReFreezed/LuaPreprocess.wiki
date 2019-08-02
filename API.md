@@ -240,9 +240,9 @@ Remove whitespace and comment tokens.
 
 
 ### run()
-`returnValue1, ... = run( path )`
+`returnValue1, ... = run( path [, arg1, ... ] )`
 
-Execute a Lua file.
+Execute a Lua file, optionally sending it extra arguments.
 Similar to [dofile()](https://www.lua.org/manual/5.1/manual.html#pdf-dofile).
 
 ```lua
