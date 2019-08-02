@@ -253,7 +253,7 @@ local docs = run("scripts/downloadDocumentation.lua", "perl")
 ### serialize()
 `success, error = serialize( buffer, value )`
 
-Same as [`toLua()`](#tolua) except adds the result to an array instead of returning the Lua code as a string.
+Same as [toLua()](#tolua) except adds the result to an array instead of returning the Lua code as a string.
 
 ```lua
 local buffer = {}
