@@ -28,6 +28,7 @@ local luaString = pp.toLua("foo")
 - [isToken](#istoken)
 - [newToken](#newtoken)
 - [outputLua](#outputlua) *(only during processing)*
+- [outputLuaTemplate](#outputluatemplate) *(only during processing)*
 - [outputValue](#outputvalue) *(only during processing)*
 - [pack](#pack)
 - [printf](#printf)
@@ -168,15 +169,19 @@ preprocessorToken = { type="pp_entry",    representation=string, value=string, d
 ```
 
 #### Number Formats
-- `"integer"`      (e.g. 42)
-- `"float"`        (e.g. 3.14)
-- `"scientific"`   (e.g. 0.7e+12)
-- `"SCIENTIFIC"`   (e.g. 0.7E+12 (upper case))
-- `"hexadecimal"`  (e.g. 0x19af)
-- `"HEXADECIMAL"`  (e.g. 0x19AF (upper case))
+- `"integer"`      (e.g. `42`)
+- `"float"`        (e.g. `3.14`)
+- `"scientific"`   (e.g. `0.7e+12`)
+- `"SCIENTIFIC"`   (e.g. `0.7E+12` (upper case))
+- `"hexadecimal"`  (e.g. `0x19af`)
+- `"HEXADECIMAL"`  (e.g. `0x19AF` (upper case))
 - `"auto"`
 
-> **Note:** Infinite numbers and NaN always get automatic format.
+> **Note:** Infinite numbers and *NaN* always get automatic format:
+>
+> - +Infinity: `math.huge`
+> - -Infinity: `-math.huge`
+> - NaN: `0/0`
 
 
 ### outputLua()
@@ -191,6 +196,24 @@ outputLua("local function ", funcName, "()\n")
 outputLua("end\n")
 ```
 
+> **Note:** Generated metaprograms will contain calls to `__LUA()` which is an alias of `outputLua()`.
+
+
+### outputLuaTemplate()
+`outputLuaTemplate( luaStringTemplate, value1, ... )`
+
+Use a string as a template for outputting Lua code with values.
+Question marks (?) are replaced with the values.
+
+```lua
+outputLuaTemplate("local name, age = ?, ?", "Harry", 48)
+outputLuaTemplate("dogs[?] = ?", "greyhound", {italian=false, count=5})
+
+-- Output:
+local name, age = "Harry", 48
+dogs["greyhound"] = {italian=false, count=5}
+```
+
 
 ### outputValue()
 `outputValue( value1, ... )`
@@ -203,6 +226,8 @@ Raises an error if no file or string is being processed.
 outputLua("local person = ")
 outputValue({name="Barry", age=49})
 ```
+
+> **Note:** Generated metaprograms will contain calls to `__VAL()` which is an alias of `outputValue()`.
 
 
 ### pack()
