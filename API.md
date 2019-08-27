@@ -204,6 +204,7 @@ outputLua("end\n")
 
 Use a string as a template for outputting Lua code with values.
 Question marks (?) are replaced with the values.
+Raises an error if no file or string is being processed.
 
 ```lua
 outputLuaTemplate("local name, age = ?, ?", "Harry", 48)
