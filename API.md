@@ -211,7 +211,7 @@ outputLuaTemplate("dogs[?] = ?", "greyhound", {italian=false, count=5})
 
 -- Output:
 local name, age = "Harry", 48
-dogs["greyhound"] = {italian=false, count=5}
+dogs["greyhound"] = {count=5,italian=false}
 ```
 
 
