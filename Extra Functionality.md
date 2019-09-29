@@ -1,7 +1,23 @@
 ## Preprocessor Keywords
 In addition to the exclamation mark (!) there is another symbol with special meaning in LuaPreprocess: the at sign (@).
 It's used as prefix for special preprocessor keywords that do different things.
-Right now there's only one keyword: `@insert`.
+
+- [@file](#file)
+- [@insert](#insert)
+- [@line](#line)
+
+
+
+### @file
+`@file`
+
+Inserts the path to the current file as a string literal.
+
+```lua
+print("Current file: "..@file)
+```
+
+
 
 ### @insert
 `@insert pathToFile`
@@ -26,8 +42,8 @@ The keyword can also appear in the metaprogram anywhere.
 @insert "yellFunction.lua"
 yell("aaargh")
 )
-local version = !( @insert "appVersion.txt" )
-print(version)
+local versionText = !( "Version: " .. @insert "appVersion.txt" )
+print(versionText)
 
 -- yellFunction.lua
 local function yell(text)
@@ -37,3 +53,16 @@ end
 -- appVersion.txt
 "1.2.3"
 ```
+
+
+
+### @line
+`@line`
+
+Inserts the current line number as an integer number literal.
+
+```lua
+print("Current line: "..@line)
+```
+
+
