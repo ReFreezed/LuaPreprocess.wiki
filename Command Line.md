@@ -175,6 +175,13 @@ Arguments:
 - `inputPaths`: Array of file paths to process. Paths can be added or removed freely.
 - `outputPaths`: If the [--outputpaths](#--outputpaths) option is present this is an array of output paths for the respective path in `inputPaths`, otherwise it's `nil`.
 
+### insert
+Sent for each [@insert](Extra Functionality#insert) statement. The handler is expected to return a Lua string.
+
+Arguments:
+- `path`: The file being processed.
+- `name`: The name of the resource to be inserted (could be a file path or anything).
+
 ### beforemeta
 Sent before a file's metaprogram runs.
 

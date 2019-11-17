@@ -375,8 +375,9 @@ debug           = boolean               -- [Optional] Debug mode. The metaprogra
 
 backtickStrings = boolean               -- [Optional] Enable the backtick (`) to be used as string literal delimiters. Backtick strings don't interpret any escape sequences and can't contain backticks.
 
-onAfterMeta     = function( luaString ) -- [Optional] Here you can modify and return the Lua code before it's written to 'pathOut'.
+onInsert        = function( name )      -- [Optional] Called for each @insert statement. It's expected to return a Lua string. By default 'name' is a path to a file to be inserted.
 onBeforeMeta    = function( )           -- [Optional] Called before the metaprogram runs.
+onAfterMeta     = function( luaString ) -- [Optional] Here you can modify and return the Lua code before it's written to 'pathOut'.
 onError         = function( error )     -- [Optional] You can use this to get traceback information. 'error' is the same value as what is returned from processFile().
 ```
 
@@ -398,6 +399,7 @@ debug           = boolean               -- [Optional] Debug mode. The metaprogra
 
 backtickStrings = boolean               -- [Optional] Enable the backtick (`) to be used as string literal delimiters. Backtick strings don't interpret any escape sequences and can't contain backticks.
 
+onInsert        = function( name )      -- [Optional] Called for each @insert statement. It's expected to return a Lua string. By default 'name' is a path to a file to be inserted.
 onBeforeMeta    = function( )           -- [Optional] Called before the metaprogram runs.
 onError         = function( error )     -- [Optional] You can use this to get traceback information. 'error' is the same value as what is returned from processString().
 ```
@@ -408,7 +410,8 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 
 
 ### processedFileInfo
-Table returned from [processFile()](#processfile) and [processString()](#processstring).
+Table returned from [processFile()](#processfile) and [processString()](#processstring)
+(and sent to the [filedone](Command Line#filedone) message handler in the command line program).
 Contains these fields:
 
 - `path`: Path to the processed file. This is empty if [processString()](#processstring) was used.
@@ -418,6 +421,6 @@ Contains these fields:
 - `linesOfCode`: Amount of lines with code.
 - `tokenCount`: Total token count.
 - `hasPreprocessorCode`: Whether any preprocessor code was encountered.
-- `insertedFiles`: Array of paths to files inserted by [@insert](Extra Functionality#insert) statements.
+- `insertedFiles`: Array of names to resources inserted by [@insert](Extra Functionality#insert) statements.
 
 
