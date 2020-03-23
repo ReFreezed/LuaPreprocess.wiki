@@ -423,6 +423,6 @@ Contains these fields:
 - `linesOfCode`: Amount of lines with code.
 - `tokenCount`: Total token count.
 - `hasPreprocessorCode`: Whether any preprocessor code was encountered.
-- `insertedFiles`: Array of names to resources inserted by [@insert](Extra Functionality#insert) statements.
+- `insertedFiles`: Array of names to resources inserted by [@insert](Extra-Functionality#insert) statements.
 
 
