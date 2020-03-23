@@ -25,7 +25,7 @@ print("Current file: "..@file)
 This keyword inserts a *resource* as-is in-place before the metaprogram runs (the resource being a Lua string from somewhere).
 By default, `name` is a path to a file to be inserted but this behavior can be changed by defining `params.onInsert()`
 when calling [processFile()](API#processfile) or [processString()](API#processstring)
-(or by handling the [insert](Command-Line#insert) message in the message handler in the command line program).
+(or by handling the ["insert"](Command-Line#insert) message in the message handler in the command line program).
 
 ```lua
 -- script.lua
