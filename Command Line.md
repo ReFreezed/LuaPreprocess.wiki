@@ -176,7 +176,7 @@ Arguments:
 - `outputPaths`: If the [--outputpaths](#--outputpaths) option is present this is an array of output paths for the respective path in `inputPaths`, otherwise it's `nil`.
 
 ### insert
-Sent for each [\@insert](Extra Functionality#insert) statement. The handler is expected to return a Lua string.
+Sent for each @[insert](Extra Functionality#insert) statement. The handler is expected to return a Lua string.
 
 Arguments:
 - `path`: The file being processed.
