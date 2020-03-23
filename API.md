@@ -413,7 +413,7 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 
 ### processedFileInfo
 Table returned from [processFile()](#processfile) and [processString()](#processstring)
-(and sent to the [filedone](Command-Line#filedone) message handler in the command line program).
+(and sent to the ["filedone"](Command-Line#filedone) message handler in the command line program).
 Contains these fields:
 
 - `path`: Path to the processed file. This is empty if [processString()](#processstring) was used.
