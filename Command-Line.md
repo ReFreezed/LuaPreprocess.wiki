@@ -43,7 +43,7 @@ lua preprocess-cl.lua --outputpaths --linenumbers src/main.lua2p output/main.lua
 `--data="Any data."` or `-d="Any data."`
 
 A string with any data.
-If the option is present then the value will be available through the global 'dataFromCommandLine'
+If the option is present then the value will be available through the global `dataFromCommandLine`
 in the processed files (and the message handler, if you have one).
 
 ### --handler
