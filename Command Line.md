@@ -39,6 +39,12 @@ lua preprocess-cl.lua --outputpaths --linenumbers src/main.lua2p output/main.lua
 
 ## Options
 
+### --backtickstrings
+`--backtickstrings`
+
+Enable the backtick (\`) to be used as string literal delimiters.
+Backtick strings don't interpret any escape sequences and can't contain other backticks.
+
 ### --data
 `--data="Any data."` or `-d="Any data."`
 
@@ -63,6 +69,11 @@ Add comments with line numbers to the output.
 Output the metaprogram to a temporary file (`*.meta.lua`).
 This is useful if an error happens in the metaprogram.
 The file is removed if there's no error and `--debug` isn't enabled.
+
+### --nonil
+`--nonil`
+
+Disallow !() and outputValue() to output nil.
 
 ### --outputextension
 `--outputextension=fileExtension`
