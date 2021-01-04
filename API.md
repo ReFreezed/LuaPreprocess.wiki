@@ -357,12 +357,12 @@ pp.metaEnvironment.theValue = "Hello"
 
 
 ### processFile()
-`processedFileInfo, error = pp.processFile( params )`
+`processedFileInfo = pp.processFile( params )`
 
 Process a Lua file.
+Returns nil and a message on error.
 
-- `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)), or nil if an error happened.
-- `error`: Error message, or nil if no error happened.
+- `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)).
 - `params`: Table with the following fields:
 
 ```lua
@@ -387,8 +387,10 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 `luaString, processedFileInfo = pp.processString( params )`
 
 Process Lua code.
+Returns nil and a message on error.
 
-- `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)), or a message if an error happened.
+- `luaString`: The processed Lua code.
+- `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)).
 - `params`: Table with the following fields:
 
 ```lua
@@ -416,8 +418,8 @@ Table returned from [processFile()](#processfile) and [processString()](#process
 (and sent to the ["filedone"](Command-Line#filedone) message handler in the command line program).
 Contains these fields:
 
-- `path`: Path to the processed file. This is empty if [processString()](#processstring) was used.
-- `outputPath`: Path to the outputted file. This is empty if [processString()](#processstring) was used.
+- `path`: Path to the processed file. (Empty if [processString()](#processstring) was used.)
+- `outputPath`: Path to the outputted file. (Empty if [processString()](#processstring) was used.)
 - `processedByteCount`: The length of the processed data in bytes.
 - `lineCount`: Total line count.
 - `linesOfCode`: Amount of lines with code.
