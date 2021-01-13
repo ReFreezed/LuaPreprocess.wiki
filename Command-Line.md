@@ -50,7 +50,7 @@ Enable [backtick strings](Extra-Functionality#backtick-strings).
 A string with any data.
 If this option is present then the value will be available through the global `dataFromCommandLine`
 in the processed files (and any message handler).
-Otherwise, `dataFromCommandLine` is nil.
+Otherwise, `dataFromCommandLine` is *nil*.
 
 ### --handler
 `--handler=pathToMessageHandler` or `-h=pathToMessageHandler`

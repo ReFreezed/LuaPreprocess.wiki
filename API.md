@@ -93,10 +93,10 @@ print(s:match(escapePattern("2*5"))) -- Matches "2*5"
 
 
 ### getFileContents()
-`contents, error = getFileContents( path [, isTextFile=false ] )`
+`contents = getFileContents( path [, isTextFile=false ] )`
 
 Get the entire contents of a binary file or text file.
-Returns nil and a message on error.
+Returns *nil* and a message on error.
 
 
 ### fileExists()
@@ -121,7 +121,7 @@ Get what file the currently processed file will be written to, if any.
 `token, index = getNextUsefulToken( tokens, startIndex [, steps=1 ] )`
 
 Get the next token that isn't a whitespace or comment.
-Returns nil if no more tokens are found.
+Returns *nil* if no more tokens are found.
 Specify a negative steps value to get an earlier token.
 
 
@@ -181,9 +181,9 @@ ppKeywordToken   = { type="pp_keyword",  representation=string, value=string }
 
 > **Note:** Infinite numbers and *NaN* always get automatic format:
 >
-> - +Infinity: `math.huge`
-> - -Infinity: `-math.huge`
-> - NaN: `0/0`
+> - +Infinity: `(1/0)`
+> - -Infinity: `(-1/0)`
+> - NaN: `(0/0)`
 
 
 ### outputLua()
@@ -237,7 +237,7 @@ outputValue({name="Barry", age=49})
 `values = pack( value1, ... )`
 
 Put values in a new table.
-`values.n` is the amount of values (which can be zero) including any nil values.
+`values.n` is the amount of values (which can be zero) including any *nil* values.
 Alias for [table.pack()](https://www.lua.org/manual/5.2/manual.html#pdf-table.pack) in Lua 5.2+.
 
 ```lua
@@ -296,24 +296,25 @@ outputLua(luaString)
 
 
 ### tokenize()
-`tokens, error = tokenize( luaString [, allowPreprocessorTokens=false ] )`
+`tokens = tokenize( luaString [, allowPreprocessorTokens=false ] )`
 
 Convert Lua code to tokens.
-Returns nil and a message on error.
+Returns *nil* and a message on error.
 See [newToken()](#newtoken) for token fields and types.
 Additional token fields:
 
 - `line`: Token start line number.
 - `lineEnd`: Token end line number.
 - `position`: Starting position in bytes.
+- `file`: What file path the token came from.
 
 
 ### toLua()
-`luaString, error = toLua( value )`
+`luaString = toLua( value )`
 
 Convert a value to a Lua literal.
 Does not work with certain types, like functions or userdata.
-Returns nil and a message if an error ocurred.
+Returns *nil* and a message on error.
 
 ```lua
 local person    = {name="Barry", age=49}
@@ -360,7 +361,7 @@ pp.metaEnvironment.theValue = "Hello"
 `processedFileInfo = pp.processFile( params )`
 
 Process a Lua file.
-Returns nil and a message on error.
+Returns *nil* and a message on error.
 
 - `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)).
 - `params`: Table with the following fields:
@@ -387,7 +388,7 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 `luaString, processedFileInfo = pp.processString( params )`
 
 Process Lua code.
-Returns nil and a message on error.
+Returns *nil* and a message on error.
 
 - `luaString`: The processed Lua code.
 - `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)).
