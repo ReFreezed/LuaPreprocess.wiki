@@ -42,21 +42,21 @@ lua preprocess-cl.lua --outputpaths --linenumbers src/main.lua2p output/main.lua
 ### --backtickstrings
 `--backtickstrings`
 
-Enable the backtick (\`) to be used as string literal delimiters.
-Backtick strings don't interpret any escape sequences and can't contain other backticks.
+Enable [backtick strings](Extra-Functionality#backtick-strings).
 
 ### --data
 `--data="Any data."` or `-d="Any data."`
 
 A string with any data.
-If the option is present then the value will be available through the global `dataFromCommandLine`
-in the processed files (and the message handler, if you have one).
+If this option is present then the value will be available through the global `dataFromCommandLine`
+in the processed files (and any message handler).
+Otherwise, `dataFromCommandLine` is nil.
 
 ### --handler
 `--handler=pathToMessageHandler` or `-h=pathToMessageHandler`
 
-Path to a Lua file that's expected to return a function or a table of functions.
-See [Message Handlers](#message-handlers) and [Messages](#messages) for more info.
+Path to a Lua file that's expected to return a function, or a table of functions, that handles messages.
+(See [Message Handlers](#message-handlers) and [Messages](#messages) for more info.)
 
 ### --linenumbers
 `--linenumbers`
@@ -67,20 +67,20 @@ Add comments with line numbers to the output.
 `--meta`
 
 Output the metaprogram to a temporary file (`*.meta.lua`).
-This is useful if an error happens in the metaprogram.
+This is useful if an error happens when the metaprogram runs.
 The file is removed if there's no error and `--debug` isn't enabled.
 
 ### --nonil
 `--nonil`
 
-Disallow !() and outputValue() to output nil.
+Disallow `!(...)` and `outputValue(...)` from outputting *nil*.
 
 ### --outputextension
 `--outputextension=fileExtension`
 
 Specify what file extension generated files should have.
 The default extension is `"lua"`.
-If any input files end with `.lua` then you must specify another file extension.
+If any input files end with `.lua` then you must specify another file extension with this option.
 
 > It's suggested that you use `.lua2p` (as in "Lua To Process") as extension for unprocessed files.
 
@@ -114,7 +114,7 @@ Useful if you want to inspect the generated metaprogram (`*.meta.lua`).
 `--`
 
 Stop options from being parsed further.
-Needed if you have paths starting with "-".
+Needed if you have paths starting with `"-"`.
 
 
 
@@ -184,7 +184,7 @@ Sent before any other message.
 
 Arguments:
 - `inputPaths`: Array of file paths to process. Paths can be added or removed freely.
-- `outputPaths`: If the [--outputpaths](#--outputpaths) option is present this is an array of output paths for the respective path in `inputPaths`, otherwise it's `nil`.
+- `outputPaths`: If the [--outputpaths](#--outputpaths) option is present this is an array of output paths for the respective path in `inputPaths`, otherwise it's *nil*.
 
 ### insert
 Sent for each [@insert](Extra-Functionality#insert) statement. The handler is expected to return a Lua string.

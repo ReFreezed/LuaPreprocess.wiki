@@ -1,6 +1,11 @@
+- [Preprocessor Keywords](#preprocessor-keywords)
+- [Backtick Strings](#backtick-strings)
+
+
+
 ## Preprocessor Keywords
 In addition to the exclamation mark (!) there is another symbol with special meaning in LuaPreprocess: the at sign (@).
-It's used as prefix for special preprocessor keywords that do different things.
+It's used as prefix for a few special preprocessor keywords that do different things.
 
 - [@file](#file)
 - [@insert](#insert)
@@ -17,12 +22,10 @@ Inserts the path to the current file as a string literal.
 print("Current file: "..@file)
 ```
 
-
-
 ### @insert
 `@insert name`
 
-This keyword inserts a *resource* as-is in-place before the metaprogram runs (the resource being a Lua string from somewhere).
+This keyword inserts a *resource* as-is in-place before the metaprogram runs (the resource being a Lua code string from somewhere).
 By default, `name` is a path to a file to be inserted but this behavior can be changed by defining `params.onInsert()`
 when calling [processFile()](API#processfile) or [processString()](API#processstring)
 (or by handling the ["insert"](Command-Line#insert) message in the message handler in the command line program).
@@ -46,7 +49,7 @@ The keyword can also appear in the metaprogram anywhere.
 yell("aaargh")
 )
 local versionText = !( "Version: " .. @insert "appVersion.txt" )
-print(versionText)
+print(versionText) -- Version: 1.2.3
 
 -- yellFunction.lua
 local function yell(text)
@@ -57,15 +60,31 @@ end
 "1.2.3"
 ```
 
-
-
 ### @line
 `@line`
 
-Inserts the current line number as an integer number literal.
+Inserts the current line number as an integer numeral.
 
 ```lua
 print("Current line: "..@line)
+```
+
+
+
+## Backtick Strings
+The [backtickStrings parameter](API#processfile) (or [--backtickstrings option](Command-Line#--backtickstrings)) enables the backtick (\`) to be used as string literal delimiters.
+Backtick strings don't interpret any escape sequences and can't contain other backticks.
+
+This feature can be nice for strings that contain Lua code and you want your text editor to apply normal syntax highlighing to the string contents. Example:
+
+```lua
+!local DOUBLE_X = `
+	x = x*2
+`
+local x = 1
+!!(DOUBLE_X)
+!!(DOUBLE_X)
+print(x) -- 4
 ```
 
 
