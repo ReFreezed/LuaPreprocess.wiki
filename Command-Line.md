@@ -58,6 +58,11 @@ Otherwise, `dataFromCommandLine` is *nil*.
 Path to a Lua file that's expected to return a function, or a table of functions, that handles messages.
 (See [Message Handlers](#message-handlers) and [Messages](#messages) for more info.)
 
+### --jitsyntax
+`--jitsyntax`
+
+Allow [LuaJIT-specific syntax](https://luajit.org/ext_ffi_api.html#literals), specifically literals for 64-bit integers and complex numbers.
+
 ### --linenumbers
 `--linenumbers`
 
@@ -74,6 +79,11 @@ The file is removed if there's no error and `--debug` isn't enabled.
 `--nonil`
 
 Disallow `!(...)` and `outputValue(...)` from outputting *nil*.
+
+### --novalidate
+`--novalidate`
+
+Disable validation of outputted Lua.
 
 ### --outputextension
 `--outputextension=fileExtension`

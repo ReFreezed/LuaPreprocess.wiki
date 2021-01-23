@@ -376,6 +376,8 @@ debug           = boolean               -- [Optional] Debug mode. The metaprogra
 
 backtickStrings = boolean               -- [Optional] Enable the backtick (`) to be used as string literal delimiters. Backtick strings don't interpret any escape sequences and can't contain backticks. (Default: false)
 canOutputNil    = boolean               -- [Optional] Allow !() and outputValue() to output nil. (Default: true)
+jitSyntax       = boolean               -- [Optional] Allow LuaJIT-specific syntax. (Default: false)
+validate        = boolean               -- [Optional] Validate output. (Default: true)
 
 onInsert        = function( name )      -- [Optional] Called for each @insert statement. It's expected to return a Lua string. By default 'name' is a path to a file to be inserted.
 onBeforeMeta    = function( )           -- [Optional] Called before the metaprogram runs.
@@ -403,6 +405,8 @@ debug           = boolean               -- [Optional] Debug mode. The metaprogra
 
 backtickStrings = boolean               -- [Optional] Enable the backtick (`) to be used as string literal delimiters. Backtick strings don't interpret any escape sequences and can't contain backticks. (Default: false)
 canOutputNil    = boolean               -- [Optional] Allow !() and outputValue() to output nil. (Default: true)
+jitSyntax       = boolean               -- [Optional] Allow LuaJIT-specific syntax. (Default: false)
+validate        = boolean               -- [Optional] Validate output. (Default: true)
 
 onInsert        = function( name )      -- [Optional] Called for each @insert statement. It's expected to return a Lua string. By default 'name' is a path to a file to be inserted.
 onBeforeMeta    = function( )           -- [Optional] Called before the metaprogram runs.
