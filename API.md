@@ -180,11 +180,16 @@ ppKeywordToken   = { type="pp_keyword",  representation=string, value=string }
 
 #### Number Formats
 - `"integer"`      (e.g. `42`)
+- `"int"`          (same as integer, e.g. `42`)
 - `"float"`        (e.g. `3.14`)
 - `"scientific"`   (e.g. `0.7e+12`)
 - `"SCIENTIFIC"`   (e.g. `0.7E+12` (upper case))
+- `"e"`            (same as scientific, e.g. `0.7e+12`)
+- `"E"`            (same as SCIENTIFIC, e.g. `0.7E+12` (upper case))
 - `"hexadecimal"`  (e.g. `0x19af`)
 - `"HEXADECIMAL"`  (e.g. `0x19AF` (upper case))
+- `"hex"`          (same as hexadecimal, e.g. `0x19af`)
+- `"HEX"`          (same as HEXADECIMAL, e.g. `0x19AF` (upper case))
 - `"auto"`
 
 > **Note:** Infinite numbers and *NaN* always get automatic format:
