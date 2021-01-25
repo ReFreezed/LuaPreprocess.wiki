@@ -77,7 +77,7 @@ Add comments with line numbers to the output.
 <small>[v1.2]</small>
 Output the metaprogram to a temporary file (`*.meta.lua`).
 This is useful if an error happens when the metaprogram runs.
-The file is removed if there's no error and `--debug` isn't enabled.
+The file is removed if there's no error and [--debug](#--debug) isn't enabled.
 
 ### --nonil
 `--nonil`
@@ -126,7 +126,7 @@ Only print errors to the console.
 
 Enable some preprocessing debug features.
 Useful if you want to inspect the generated metaprogram (`*.meta.lua`).
-(This also enables the `--meta` option.)
+(This also enables the [--meta](#--meta) option.)
 
 ### --
 `--`
