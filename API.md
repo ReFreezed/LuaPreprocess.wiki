@@ -54,6 +54,7 @@ local luaString = pp.toLua("foo")
 ### concatTokens()
 `luaString = concatTokens( tokens )`
 
+<small>[v1.3]</small>
 Concatinate tokens by their representations.
 
 ```lua
@@ -70,6 +71,7 @@ local luaString = concatTokens(tokens) -- foo="bar"
 ### copyTable()
 `copy = copyTable( table [, deep=false ] )`
 
+<small>[v1.8]</small>
 Copy a table, optionally recursively (deep copy).
 Multiple references to the same table and self-references are preserved during deep copying.
 
@@ -77,6 +79,7 @@ Multiple references to the same table and self-references are preserved during d
 ### eachToken()
 `for index, token in eachToken( tokens [, ignoreUselessTokens=false ] ) do`
 
+<small>[v1.6]</small>
 Loop through tokens.
 
 
@@ -108,18 +111,21 @@ Check if a file exists.
 ### getCurrentPathIn()
 `path = getCurrentPathIn( )`
 
+<small>[v1.8]</small>
 Get what file is currently being processed, if any.
 
 
 ### getCurrentPathOut()
 `path = getCurrentPathOut( )`
 
+<small>[v1.8]</small>
 Get what file the currently processed file will be written to, if any.
 
 
 ### getNextUsefulToken()
 `token, index = getNextUsefulToken( tokens, startIndex [, steps=1 ] )`
 
+<small>[v1.7]</small>
 Get the next token that isn't a whitespace or comment.
 Returns *nil* if no more tokens are found.
 Specify a negative steps value to get an earlier token.
@@ -128,6 +134,7 @@ Specify a negative steps value to get an earlier token.
 ### isToken()
 `bool = isToken( token, tokenType [, tokenValue=any ] )`
 
+<small>[v1.6]</small>
 Check if a token is of a specific type, optionally also check it's value.
 
 ```lua
@@ -143,6 +150,7 @@ end
 ### newToken()
 `token = newToken( tokenType, ... )`
 
+<small>[v1.1]</small>
 Create a new token.
 Different token types take different arguments.
 
@@ -204,6 +212,7 @@ outputLua("end\n")
 ### outputLuaTemplate()
 `outputLuaTemplate( luaStringTemplate, value1, ... )`
 
+<small>[v1.10]</small>
 Use a string as a template for outputting Lua code with values.
 Question marks (?) are replaced with the values.
 Raises an error if no file or string is being processed.
@@ -236,6 +245,7 @@ outputValue({name="Barry", age=49})
 ### pack()
 `values = pack( value1, ... )`
 
+<small>[v1.8]</small>
 Put values in a new table.
 `values.n` is the amount of values (which can be zero) including any *nil* values.
 Alias for [table.pack()](https://www.lua.org/manual/5.2/manual.html#pdf-table.pack) in Lua 5.2+.
@@ -264,6 +274,7 @@ Same as `print(formatString:format(value1, ...))`.
 ### removeUselessTokens()
 `removeUselessTokens( tokens )`
 
+<small>[v1.6]</small>
 Remove whitespace and comment tokens.
 
 
@@ -298,6 +309,7 @@ outputLua(luaString)
 ### tokenize()
 `tokens = tokenize( luaString [, allowPreprocessorTokens=false ] )`
 
+<small>[v1.1]</small>
 Convert Lua code to tokens.
 Returns *nil* and a message on error.
 See [newToken()](#newtoken) for token fields and types.
@@ -389,6 +401,7 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 ### processString()
 `luaString, processedFileInfo = pp.processString( params )`
 
+<small>[v1.2]</small>
 Process Lua code.
 Returns *nil* and a message on error.
 

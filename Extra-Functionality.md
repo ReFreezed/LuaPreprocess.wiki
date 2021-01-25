@@ -16,6 +16,7 @@ It's used as prefix for a few special preprocessor keywords that do different th
 ### @file
 `@file`
 
+<small>[v1.11]</small>
 Inserts the path to the current file as a string literal.
 
 ```lua
@@ -25,6 +26,7 @@ print("Current file: "..@file)
 ### @insert
 `@insert name`
 
+<small>[v1.10]</small>
 This keyword inserts a *resource* as-is in-place before the metaprogram runs (the resource being a Lua code string from somewhere).
 By default, `name` is a path to a file to be inserted but this behavior can be changed by defining `params.onInsert()`
 when calling [processFile()](API#processfile) or [processString()](API#processstring)
@@ -63,6 +65,7 @@ end
 ### @line
 `@line`
 
+<small>[v1.11]</small>
 Inserts the current line number as an integer numeral.
 
 ```lua

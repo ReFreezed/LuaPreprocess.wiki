@@ -42,11 +42,13 @@ lua preprocess-cl.lua --outputpaths --linenumbers src/main.lua2p output/main.lua
 ### --backtickstrings
 `--backtickstrings`
 
+<small>[v1.11.2]</small>
 Enable [backtick strings](Extra-Functionality#backtick-strings).
 
 ### --data
 `--data="Any data."` or `-d="Any data."`
 
+<small>[v1.9]</small>
 A string with any data.
 If this option is present then the value will be available through the global `dataFromCommandLine`
 in the processed files (and any message handler).
@@ -61,6 +63,7 @@ Path to a Lua file that's expected to return a function, or a table of functions
 ### --jitsyntax
 `--jitsyntax`
 
+<small>[v1.12]</small>
 Allow [LuaJIT-specific syntax](https://luajit.org/ext_ffi_api.html#literals), specifically literals for 64-bit integers and complex numbers.
 
 ### --linenumbers
@@ -71,6 +74,7 @@ Add comments with line numbers to the output.
 ### --meta
 `--meta`
 
+<small>[v1.2]</small>
 Output the metaprogram to a temporary file (`*.meta.lua`).
 This is useful if an error happens when the metaprogram runs.
 The file is removed if there's no error and `--debug` isn't enabled.
@@ -78,11 +82,13 @@ The file is removed if there's no error and `--debug` isn't enabled.
 ### --nonil
 `--nonil`
 
+<small>[v1.11.2]</small>
 Disallow `!(...)` and `outputValue(...)` from outputting *nil*.
 
 ### --novalidate
 `--novalidate`
 
+<small>[v1.12]</small>
 Disable validation of outputted Lua.
 
 ### --outputextension
@@ -97,7 +103,9 @@ If any input files end with `.lua` then you must specify another file extension 
 ### --outputpaths
 `--outputpaths` or `-o`
 
+<small>[v1.9]</small>
 This flag makes every other specified path be the output path for the previous path. Example:
+
 ```batch
 lua preprocess-cl.lua --outputpaths src/main.lua2p output/main.lua src/network.lua2p output/network.lua
 ```
@@ -129,13 +137,13 @@ Needed if you have paths starting with `"-"`.
 
 
 ## Message Handlers
-There are two ways to handle messages - either by returning a function or a table from the module.
-If it returns a function then it will be called with various [messages](#messages) as it's first argument.
-If it's a table, the keys should be the [message names](#messages)
-and the values should be functions to handle the respective message.
+Messages are sent when events happen, for example before a metaprogram runs or after the output has been written to file.
 
-The file shares the same environment as the processed files,
-making it a good place to put things all files use/share.
+There are two ways of catching and handling messages (in the file specified by [--handler](#--handler)) - either by returning a function or a table.
+If the file returns a *function* then it will be called with various [messages](#messages) as its first argument.
+If the file returns a *table*, the keys should be the [message names](#messages) and the values should be functions to handle the respective message. (See below.)
+
+The file shares the same environment as the processed files, making it a good place to put things all files use/share in their metaprogram (i.e. global functions and other values).
 
 ### Using Multiple Specific Message Handlers
 ```lua
@@ -189,34 +197,35 @@ end
 
 ## Messages
 
-### init
+### "init"
 Sent before any other message.
 
 Arguments:
 - `inputPaths`: Array of file paths to process. Paths can be added or removed freely.
 - `outputPaths`: If the [--outputpaths](#--outputpaths) option is present this is an array of output paths for the respective path in `inputPaths`, otherwise it's *nil*.
 
-### insert
+### "insert"
+<small>[v1.11]</small>
 Sent for each [@insert](Extra-Functionality#insert) statement. The handler is expected to return a Lua string.
 
 Arguments:
 - `path`: The file being processed.
 - `name`: The name of the resource to be inserted (could be a file path or anything).
 
-### beforemeta
+### "beforemeta"
 Sent before a file's metaprogram runs.
 
 Arguments:
 - `path`: The file being processed.
 
-### aftermeta
+### "aftermeta"
 Sent after a file's metaprogram has produced output (before the output is written to a file).
 
 Arguments:
 - `path`: The file being processed.
 - `luaString`: The produced Lua code. You can modify this and return the modified string.
 
-### filedone
+### "filedone"
 Sent after a file has finished processing and the output written to file.
 
 Arguments:
@@ -224,8 +233,8 @@ Arguments:
 - `outputPath`: Where the output of the metaprogram was written.
 - `info`: [processedFileInfo](API#processedfileinfo).
 
-### fileerror
-Sent if an error happens while processing a file (right before the program quits).
+### "fileerror"
+Sent if an error happens while processing a file (right before the program exits).
 
 Arguments:
 - `path`: The file being processed.
