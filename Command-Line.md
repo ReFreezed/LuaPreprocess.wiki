@@ -35,7 +35,7 @@ lua preprocess-cl.lua --outputpaths [options] [--] inputpath1 outputpath1 [input
 ### Examples
 
 ```batch
-lua preprocess-cl.lua --saveinfo=misc/info.lua --silent src/main.lua2p src/network.lua2p
+lua preprocess-cl.lua --saveinfo=logs/info.lua --silent src/main.lua2p src/network.lua2p
 lua preprocess-cl.lua --debug src/main.lua2p src/network.lua2p
 lua preprocess-cl.lua --outputpaths --linenumbers src/main.lua2p output/main.lua src/network.lua2p output/network.lua
 ```
