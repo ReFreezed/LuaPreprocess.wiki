@@ -46,12 +46,15 @@ local luaString = pp.toLua("foo")
 - [processFile](#processfile)
 - [processString](#processstring)
 
+---
+
 
 
 ## Global Functions in Metaprograms
 
 
 ### concatTokens()
+
 `luaString = concatTokens( tokens )`
 
 <small>[v1.3]</small>
@@ -69,6 +72,7 @@ local luaString = concatTokens(tokens) -- foo="bar"
 
 
 ### copyTable()
+
 `copy = copyTable( table [, deep=false ] )`
 
 <small>[v1.8]</small>
@@ -77,6 +81,7 @@ Multiple references to the same table and self-references are preserved during d
 
 
 ### eachToken()
+
 `for index, token in eachToken( tokens [, ignoreUselessTokens=false ] ) do`
 
 <small>[v1.6]</small>
@@ -84,6 +89,7 @@ Loop through tokens.
 
 
 ### escapePattern()
+
 `escapedString = escapePattern( string )`
 
 Escape a string so it can be used in a pattern as plain text.
@@ -96,6 +102,7 @@ print(s:match(escapePattern("2*5"))) -- Matches "2*5"
 
 
 ### getFileContents()
+
 `contents = getFileContents( path [, isTextFile=false ] )`
 
 Get the entire contents of a binary file or text file.
@@ -103,12 +110,14 @@ Returns *nil* and a message on error.
 
 
 ### fileExists()
+
 `bool = fileExists( path )`
 
 Check if a file exists.
 
 
 ### getCurrentPathIn()
+
 `path = getCurrentPathIn( )`
 
 <small>[v1.8]</small>
@@ -116,6 +125,7 @@ Get what file is currently being processed, if any.
 
 
 ### getCurrentPathOut()
+
 `path = getCurrentPathOut( )`
 
 <small>[v1.8]</small>
@@ -123,6 +133,7 @@ Get what file the currently processed file will be written to, if any.
 
 
 ### getNextUsefulToken()
+
 `token, index = getNextUsefulToken( tokens, startIndex [, steps=1 ] )`
 
 <small>[v1.7]</small>
@@ -132,6 +143,7 @@ Specify a negative steps value to get an earlier token.
 
 
 ### isToken()
+
 `bool = isToken( token, tokenType [, tokenValue=any ] )`
 
 <small>[v1.6]</small>
@@ -148,6 +160,7 @@ end
 
 
 ### newToken()
+
 `token = newToken( tokenType, ... )`
 
 <small>[v1.1]</small>
@@ -179,6 +192,7 @@ ppKeywordToken   = { type="pp_keyword",  representation=string, value=string }
 ```
 
 #### Number Formats
+
 - `"integer"`      (e.g. `42`)
 - `"int"`          (same as integer, e.g. `42`)
 - `"float"`        (e.g. `3.14`)
@@ -200,6 +214,7 @@ ppKeywordToken   = { type="pp_keyword",  representation=string, value=string }
 
 
 ### outputLua()
+
 `outputLua( luaString1, ... )`
 
 Output one or more strings as raw Lua code.
@@ -215,6 +230,7 @@ outputLua("end\n")
 
 
 ### outputLuaTemplate()
+
 `outputLuaTemplate( luaStringTemplate, value1, ... )`
 
 <small>[v1.10]</small>
@@ -233,6 +249,7 @@ dogs["greyhound"] = {count=5,italian=false}
 
 
 ### outputValue()
+
 `outputValue( value1, ... )`
 
 Output one or more values, like strings or tables, as literals.
@@ -248,6 +265,7 @@ outputValue({name="Barry", age=49})
 
 
 ### pack()
+
 `values = pack( value1, ... )`
 
 <small>[v1.8]</small>
@@ -270,6 +288,7 @@ print(unpack(values, 1, values.n)) -- 99, nil, "hello"
 
 
 ### printf()
+
 `printf( formatString, value1, ... )`
 
 Print a formatted string.
@@ -277,6 +296,7 @@ Same as `print(formatString:format(value1, ...))`.
 
 
 ### removeUselessTokens()
+
 `removeUselessTokens( tokens )`
 
 <small>[v1.6]</small>
@@ -284,6 +304,7 @@ Remove whitespace and comment tokens.
 
 
 ### run()
+
 `returnValue1, ... = run( path [, arg1, ... ] )`
 
 Execute a Lua file, optionally sending it extra arguments.
@@ -295,6 +316,7 @@ local docs = run("scripts/downloadDocumentation.lua", "perl")
 
 
 ### serialize()
+
 `success, error = serialize( buffer, value )`
 
 Same as [toLua()](#tolua) except adds the result to an array instead of returning the Lua code as a string.
@@ -312,6 +334,7 @@ outputLua(luaString)
 
 
 ### tokenize()
+
 `tokens = tokenize( luaString [, allowPreprocessorTokens=false ] )`
 
 <small>[v1.1]</small>
@@ -327,6 +350,7 @@ Additional token fields:
 
 
 ### toLua()
+
 `luaString = toLua( value )`
 
 Convert a value to a Lua literal.
@@ -342,6 +366,7 @@ outputLua("local person = ", luaString)
 
 
 ### unpack()
+
 `value1, ... = unpack( table [, fromIndex=1, toIndex=#table ] )`
 
 Is the normal [unpack()](https://www.lua.org/manual/5.1/manual.html#pdf-unpack) in Lua 5.1
@@ -350,17 +375,20 @@ and alias for [table.unpack()](https://www.lua.org/manual/5.2/manual.html#pdf-ta
 
 
 ## Exported Stuff from the Library
+
 All global functions that are available to metaprograms are also here
 (like [getFileContents()](#getfilecontents) etc.).
 
 
 ### VERSION
+
 `pp.VERSION`
 
 The version of LuaPreprocess, e.g. `"1.8.0"`.
 
 
 ### metaEnvironment
+
 `pp.metaEnvironment`
 
 The environment used for metaprograms (and the message handler in the command line program).
@@ -375,6 +403,7 @@ pp.metaEnvironment.theValue = "Hello"
 
 
 ### processFile()
+
 `processedFileInfo = pp.processFile( params )`
 
 Process a Lua file.
@@ -404,6 +433,7 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 
 
 ### processString()
+
 `luaString, processedFileInfo = pp.processString( params )`
 
 <small>[v1.2]</small>
@@ -437,6 +467,7 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 
 
 ### processedFileInfo
+
 Table returned from [processFile()](#processfile) and [processString()](#processstring)
 (and sent to the ["filedone"](Command-Line#filedone) message handler in the command line program).
 Contains these fields:

@@ -5,7 +5,12 @@ See the sidebar for all pages.
 - [Two Ways of Generating Code](#two-ways-of-generating-code)
 - [Potential Gotchas](#potential-gotchas)
 
+---
+
+
+
 ## How to Metaprogram
+
 The exclamation mark (!) is used to indicate what code is part of the metaprogram. There are 4 ways to write metaprogram code:
 
 - `!...` - One exclamation mark.
@@ -15,6 +20,7 @@ The exclamation mark (!) is used to indicate what code is part of the metaprogra
 
 
 ### *!...*
+
 The line will simply run during preprocessing.
 The line can span multiple physical lines if it contains brackets.
 
@@ -46,6 +52,7 @@ local foo = 10
 
 
 ### *!!...*
+
 The line will appear in both the metaprogram and the final program.
 The line must be an assignment.
 
@@ -62,6 +69,7 @@ local aAndTau = "aaaaaaaaaaaaaaaaaaaa6.283185"
 
 
 ### *!( ... )*
+
 If the parenthesis contains an expression the result of the expression will be outputted as a literal value,
 otherwise the code will just run as-is.
 
@@ -89,6 +97,7 @@ dog = "Woof Woof Woof "
 
 
 ### *!!( ... )*
+
 The expression in the parenthesis will be outputted as Lua code.
 The expression must result in a string.
 
@@ -108,10 +117,14 @@ _G.tau = 6.28318530717958647693
 ```
 
 
+
 ## Two Ways of Generating Code
+
 These examples show two ways of doing the same thing using inline code and a code block.
 
+
 ### Populate a Table
+
 ```lua
 -- Using inline code.
 local oddNumbers = {
@@ -139,7 +152,9 @@ local oddNumbers = {
 }
 ```
 
+
 ### Generate a Pattern
+
 ```lua
 -- Using inline code.
 !local alpha        = "[%a_]"
@@ -159,7 +174,9 @@ local identifierPattern = "^[%a_][%w_]*$"
 ```
 
 
+
 ## Potential Gotchas
+
 Beware in code blocks that only call a single function:
 
 ```lua
