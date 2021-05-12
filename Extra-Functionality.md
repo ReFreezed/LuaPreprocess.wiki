@@ -82,7 +82,7 @@ local DEBUG = true
 
 local function ASSERT(conditionCode, messageCode)
 	if not DEBUG then
-		-- Remove the ASSERT() calls if not in debug mode.
+		-- Make ASSERT() calls do nothing if we're not in debug mode.
 		return ""
 	end
 	if not messageCode then
