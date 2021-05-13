@@ -335,7 +335,7 @@ outputLua(luaString)
 
 ### tokenize()
 
-`tokens = tokenize( luaString [, allowPreprocessorTokens=false ] )`
+`tokens = tokenize( luaString [, allowPreprocessorCode=false ] )`
 
 <small>[v1.1]</small>
 Convert Lua code to tokens.
@@ -425,7 +425,7 @@ canOutputNil    = boolean               -- [Optional] Allow !() and outputValue(
 jitSyntax       = boolean               -- [Optional] Allow LuaJIT-specific syntax. (Default: false)
 validate        = boolean               -- [Optional] Validate output. (Default: true)
 
-onInsert        = function( name )      -- [Optional] Called for each @insert statement. It's expected to return a Lua string. By default 'name' is a path to a file to be inserted.
+onInsert        = function( name )      -- [Optional] Called for each @insert"name" statement. It's expected to return a Lua code string. By default 'name' is a path to a file to be inserted.
 onBeforeMeta    = function( )           -- [Optional] Called before the metaprogram runs.
 onAfterMeta     = function( luaString ) -- [Optional] Here you can modify and return the Lua code before it's written to 'pathOut'.
 onError         = function( error )     -- [Optional] You can use this to get traceback information. 'error' is the same value as what is returned from processFile().
@@ -456,7 +456,7 @@ canOutputNil    = boolean               -- [Optional] Allow !() and outputValue(
 jitSyntax       = boolean               -- [Optional] Allow LuaJIT-specific syntax. (Default: false)
 validate        = boolean               -- [Optional] Validate output. (Default: true)
 
-onInsert        = function( name )      -- [Optional] Called for each @insert statement. It's expected to return a Lua string. By default 'name' is a path to a file to be inserted.
+onInsert        = function( name )      -- [Optional] Called for each @insert"name" statement. It's expected to return a Lua code string. By default 'name' is a path to a file to be inserted.
 onBeforeMeta    = function( )           -- [Optional] Called before the metaprogram runs.
 onError         = function( error )     -- [Optional] You can use this to get traceback information. 'error' is the same value as the second returned value from processString().
 ```
@@ -473,12 +473,13 @@ Table returned from [processFile()](#processfile) and [processString()](#process
 Contains these fields:
 
 - `path`: Path to the processed file. (Empty if [processString()](#processstring) was used.)
-- `outputPath`: Path to the outputted file. (Empty if [processString()](#processstring) was used.)
+- `outputPath`: <small>[v1.9]</small> Path to the outputted file. (Empty if [processString()](#processstring) was used.)
 - `processedByteCount`: The length of the processed data in bytes.
 - `lineCount`: Total line count.
-- `linesOfCode`: Amount of lines with code.
+- `linesOfCode`: <small>[v1.3]</small> Amount of lines with code.
 - `tokenCount`: Total token count.
-- `hasPreprocessorCode`: Whether any preprocessor code was encountered.
-- `insertedFiles`: Array of names to resources inserted by [@insert](Extra-Functionality#insert) statements.
+- `hasPreprocessorCode`: Whether any preprocessor code was encountered. If this is **false** then the file is 100% pure Lua.
+- `hasMetaprogram`: <small>[v1.13]</small> Whether any preprocessor code that triggered code execution was encountered.
+- `insertedFiles`: <small>[v1.10]</small> Array of names to resources inserted by [@insert "name"](Extra-Functionality#insert-name) statements.
 
 

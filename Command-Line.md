@@ -246,7 +246,7 @@ Arguments:
 ### "insert"
 
 <small>[v1.11]</small>
-Sent for each [@insert](Extra-Functionality#insert) statement. The handler is expected to return a Lua string.
+Sent for each [@insert "name"](Extra-Functionality#insert-name) statement. The handler is expected to return a Lua code string.
 
 Arguments:
 - `path`: The file being processed.
