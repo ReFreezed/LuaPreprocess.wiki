@@ -100,6 +100,12 @@ local text = "Herzlich willkommen!"
 if not (#text < 15) then error("Text is too long: "..text) end
 ```
 
+This variant of `@insert` can also be written more compactly as `@@`:
+
+```lua
+@@ASSERT(#text < 15, "Text is too long: "..text)
+```
+
 
 ### @line
 

@@ -11,7 +11,7 @@ See the sidebar for all pages.
 
 ## How to Metaprogram
 
-The exclamation mark (!) is used to indicate what code is part of the metaprogram. There are 4 ways to write metaprogram code:
+The exclamation mark (!) is used to indicate what code is part of the metaprogram. There are 4 main ways to write metaprogram code:
 
 - `!...` - One exclamation mark.
 - `!!...` - Two exclamation marks.
@@ -99,7 +99,7 @@ dog = "Woof Woof Woof "
 ### *!!( ... )*
 
 The expression in the parenthesis will be outputted as Lua code.
-The expression must result in a string.
+The expression must result in a string value.
 
 ```lua
 local font = !!( isDeveloper and "loadDevFont()" or "loadUserFont()" )
@@ -115,6 +115,8 @@ local font = loadUserFont()
 _G.pi  = 3.14159265358979323846
 _G.tau = 6.28318530717958647693
 ```
+
+(Also see [@insert](Extra-Functionality#insert-func).)
 
 
 
