@@ -415,14 +415,14 @@ Returns *nil* and a message on error.
 ```lua
 pathIn          = pathToInputFile       -- [Required]
 pathOut         = pathToOutputFile      -- [Required]
-pathMeta        = pathForMetaprogram    -- [Optional] You can inspect this temporary output file if an error ocurrs in the metaprogram.
+pathMeta        = pathForMetaprogram    -- [Optional] You can inspect this temporary output file if an error occurs in the metaprogram.
 
-addLineNumbers  = boolean               -- [Optional] Add comments with line numbers to the output.
 debug           = boolean               -- [Optional] Debug mode. The metaprogram file is formatted more nicely and does not get deleted automatically.
+addLineNumbers  = boolean               -- [Optional] Add comments with line numbers to the output.
 
 backtickStrings = boolean               -- [Optional] Enable the backtick (`) to be used as string literal delimiters. Backtick strings don't interpret any escape sequences and can't contain backticks. (Default: false)
-canOutputNil    = boolean               -- [Optional] Allow !() and outputValue() to output nil. (Default: true)
 jitSyntax       = boolean               -- [Optional] Allow LuaJIT-specific syntax. (Default: false)
+canOutputNil    = boolean               -- [Optional] Allow !() and outputValue() to output nil. (Default: true)
 validate        = boolean               -- [Optional] Validate output. (Default: true)
 
 onInsert        = function( name )      -- [Optional] Called for each @insert"name" statement. It's expected to return a Lua code string. By default 'name' is a path to a file to be inserted.
@@ -446,14 +446,14 @@ Returns *nil* and a message on error.
 
 ```lua
 code            = luaString             -- [Required]
-pathMeta        = pathForMetaprogram    -- [Optional] You can inspect this temporary output file if an error ocurrs in the metaprogram.
+pathMeta        = pathForMetaprogram    -- [Optional] You can inspect this temporary output file if an error occurs in the metaprogram.
 
-addLineNumbers  = boolean               -- [Optional] Add comments with line numbers to the output.
 debug           = boolean               -- [Optional] Debug mode. The metaprogram file is formatted more nicely and does not get deleted automatically.
+addLineNumbers  = boolean               -- [Optional] Add comments with line numbers to the output.
 
 backtickStrings = boolean               -- [Optional] Enable the backtick (`) to be used as string literal delimiters. Backtick strings don't interpret any escape sequences and can't contain backticks. (Default: false)
-canOutputNil    = boolean               -- [Optional] Allow !() and outputValue() to output nil. (Default: true)
 jitSyntax       = boolean               -- [Optional] Allow LuaJIT-specific syntax. (Default: false)
+canOutputNil    = boolean               -- [Optional] Allow !() and outputValue() to output nil. (Default: true)
 validate        = boolean               -- [Optional] Validate output. (Default: true)
 
 onInsert        = function( name )      -- [Optional] Called for each @insert"name" statement. It's expected to return a Lua code string. By default 'name' is a path to a file to be inserted.
