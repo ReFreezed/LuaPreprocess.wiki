@@ -106,7 +106,7 @@ print(s:match(escapePattern("2*5"))) -- Matches "2*5"
 `contents = getFileContents( path [, isTextFile=false ] )`
 
 Get the entire contents of a binary file or text file.
-Returns *nil* and a message on error.
+Returns **nil** and a message on error.
 
 
 ### fileExists()
@@ -138,7 +138,7 @@ Get what file the currently processed file will be written to, if any.
 
 <small>[v1.7]</small>
 Get the next token that isn't a whitespace or comment.
-Returns *nil* if no more tokens are found.
+Returns **nil** if no more tokens are found.
 Specify a negative steps value to get an earlier token.
 
 
@@ -270,7 +270,7 @@ outputValue({name="Barry", age=49})
 
 <small>[v1.8]</small>
 Put values in a new table.
-`values.n` is the amount of values (which can be zero) including any *nil* values.
+`values.n` is the amount of values (which can be zero) including any **nil** values.
 Alias for [table.pack()](https://www.lua.org/manual/5.2/manual.html#pdf-table.pack) in Lua 5.2+.
 
 ```lua
@@ -339,7 +339,7 @@ outputLua(luaString)
 
 <small>[v1.1]</small>
 Convert Lua code to tokens.
-Returns *nil* and a message on error.
+Returns **nil** and a message on error.
 See [newToken()](#newtoken) for token fields and types.
 Additional token fields:
 
@@ -355,7 +355,7 @@ Additional token fields:
 
 Convert a value to a Lua literal.
 Does not work with certain types, like functions or userdata.
-Returns *nil* and a message on error.
+Returns **nil** and a message on error.
 
 ```lua
 local person    = {name="Barry", age=49}
@@ -407,7 +407,7 @@ pp.metaEnvironment.theValue = "Hello"
 `processedFileInfo = pp.processFile( params )`
 
 Process a Lua file.
-Returns *nil* and a message on error.
+Returns **nil** and a message on error.
 
 - `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)).
 - `params`: Table with the following fields:
@@ -439,7 +439,7 @@ onError         = function( error )     -- [Optional] You can use this to get tr
 
 <small>[v1.2]</small>
 Process Lua code.
-Returns *nil* and a message on error.
+Returns **nil** and a message on error.
 
 - `luaString`: The processed Lua code.
 - `processedFileInfo`: Table with various information (see [processedFileInfo](#processedfileinfo)).

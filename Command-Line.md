@@ -77,7 +77,7 @@ Enable [backtick strings](Extra-Functionality#backtick-strings).
 A string with any data.
 If this option is present then the value will be available through the global `dataFromCommandLine`
 in the processed files (and any message handler).
-Otherwise, `dataFromCommandLine` is *nil*.
+Otherwise, `dataFromCommandLine` is **nil**.
 
 
 ### --faststrings
@@ -126,7 +126,7 @@ The file is removed if there's no error and [--debug](#--debug) isn't enabled.
 `--nonil`
 
 <small>[v1.11.2]</small>
-Disallow `!(...)` and `outputValue(...)` from outputting *nil*.
+Disallow `!(...)` and `outputValue(...)` from outputting **nil**.
 
 
 ### --novalidate
@@ -271,7 +271,7 @@ Sent before any other message.
 
 Arguments:
 - `inputPaths`: Array of file paths to process. Paths can be added or removed freely.
-- `outputPaths`: If the [--outputpaths](#--outputpaths) option is present this is an array of output paths for the respective path in `inputPaths`, otherwise it's *nil*.
+- `outputPaths`: If the [--outputpaths](#--outputpaths) option is present this is an array of output paths for the respective path in `inputPaths`, otherwise it's **nil**.
 
 
 ### "insert"
