@@ -44,6 +44,22 @@ lua preprocess-cl.lua --outputpaths --linenumbers src/main.lua2p output/main.lua
 
 ## Options
 
+- [--backtickstrings](#--backtickstrings)
+- [--data](#--data)
+- [--faststrings](#--faststrings)
+- [--handler](#--handler)
+- [--jitsyntax](#--jitsyntax)
+- [--linenumbers](#--linenumbers)
+- [--meta](#--meta)
+- [--nonil](#--nonil)
+- [--novalidate](#--novalidate)
+- [--outputextension](#--outputextension)
+- [--outputpaths](#--outputpaths)
+- [--saveinfo](#--saveinfo)
+- [--silent](#--silent)
+- [--debug](#--debug)
+- [--](#--)
+
 
 ### --backtickstrings
 
@@ -240,6 +256,13 @@ end
 
 
 ## Messages
+
+- ["init"](#init)
+- ["insert"](#insert)
+- ["beforemeta"](#beforemeta)
+- ["aftermeta"](#aftermeta)
+- ["filedone"](#filedone)
+- ["fileerror"](#fileerror)
 
 
 ### "init"
