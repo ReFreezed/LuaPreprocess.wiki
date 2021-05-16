@@ -423,6 +423,7 @@ addLineNumbers  = boolean               -- [Optional] Add comments with line num
 backtickStrings = boolean               -- [Optional] Enable the backtick (`) to be used as string literal delimiters. Backtick strings don't interpret any escape sequences and can't contain backticks. (Default: false)
 jitSyntax       = boolean               -- [Optional] Allow LuaJIT-specific syntax. (Default: false)
 canOutputNil    = boolean               -- [Optional] Allow !() and outputValue() to output nil. (Default: true)
+fastStrings     = boolean               -- [Optional] Force fast serialization of string values. (Non-ASCII characters will look ugly.) (Default: false)
 validate        = boolean               -- [Optional] Validate output. (Default: true)
 
 onInsert        = function( name )      -- [Optional] Called for each @insert"name" statement. It's expected to return a Lua code string. By default 'name' is a path to a file to be inserted.
@@ -454,6 +455,7 @@ addLineNumbers  = boolean               -- [Optional] Add comments with line num
 backtickStrings = boolean               -- [Optional] Enable the backtick (`) to be used as string literal delimiters. Backtick strings don't interpret any escape sequences and can't contain backticks. (Default: false)
 jitSyntax       = boolean               -- [Optional] Allow LuaJIT-specific syntax. (Default: false)
 canOutputNil    = boolean               -- [Optional] Allow !() and outputValue() to output nil. (Default: true)
+fastStrings     = boolean               -- [Optional] Force fast serialization of string values. (Non-ASCII characters will look ugly.) (Default: false)
 validate        = boolean               -- [Optional] Validate output. (Default: true)
 
 onInsert        = function( name )      -- [Optional] Called for each @insert"name" statement. It's expected to return a Lua code string. By default 'name' is a path to a file to be inserted.

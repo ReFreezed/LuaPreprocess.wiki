@@ -64,6 +64,14 @@ in the processed files (and any message handler).
 Otherwise, `dataFromCommandLine` is *nil*.
 
 
+### --faststrings
+
+`--faststrings`
+
+<small>[v1.13.1]</small>
+Force fast serialization of string values. (Non-ASCII characters will look ugly.)
+
+
 ### --handler
 
 `--handler=pathToMessageHandler` or `-h=pathToMessageHandler`
