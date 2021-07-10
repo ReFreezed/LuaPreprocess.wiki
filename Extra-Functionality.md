@@ -67,6 +67,13 @@ end
 "1.2.3"
 ```
 
+<small>[v1.13]</small>
+`@insert` can also be written more compactly as `@@`:
+
+```lua
+@@"yellFunction.lua"
+```
+
 #### @insert func()
 
 <small>[v1.13]</small>
@@ -100,7 +107,7 @@ local text = "Herzlich willkommen!"
 if not (#text < 15) then error("Text is too long: "..text) end
 ```
 
-This variant of `@insert` can also be written more compactly as `@@`:
+`@insert` can also be written more compactly as `@@`:
 
 ```lua
 @@ASSERT(#text < 15, "Text is too long: "..text)
