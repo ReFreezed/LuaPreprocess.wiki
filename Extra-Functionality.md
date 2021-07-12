@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaPreprocess website](http://luapreprocess.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 - [Preprocessor Keywords](#preprocessor-keywords)
 - [Backtick Strings](#backtick-strings)
 

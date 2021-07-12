@@ -1,3 +1,8 @@
+**Note: The documentation has moved to the [LuaPreprocess website](http://luapreprocess.refreezed.com/docs/).**
+**Information here may be out of date!**
+
+
+
 There are two general contexts where code run:
 
 - **Build system:** The place you call [processFile()](#processfile)/[processString()](#processstring) from.
